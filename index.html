@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script>
+  tailwind.config = {
+    darkMode: 'class',
+  }
+</script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 min-h-screen transition-colors duration-800">
+   <button id="themeToggle" 
+  class="absolute top-4 right-4 p-2 rounded-full shadow bg-white dark:bg-gray-800 transition duration-300">
+  🌙
+</button>
+
+<button id="watchlistbtn"
+  class="absolute top-4 right-20 px-4 py-2 rounded-xl font-semibold text-white
+         bg-gradient-to-r from-purple-500 via-pink-500 to-red-500
+         hover:from-purple-600 hover:via-pink-600 hover:to-red-600
+         transition-all duration-300
+         shadow-md hover:shadow-lg
+         active:scale-95">
+  ⭐ Watchlist
+</button>
+
+  <div class="container mx-auto px-4 py-6">
+    <h1 class="text-3xl dark:text-white font-bold text-center mb-6 transition duration-300">Crypto Tracker</h1>
+
+    <!-- Search -->
+    <input 
+      id="search" 
+      type="text" 
+      placeholder="Search by name or symbol..." 
+      class="w-full p-2 mb-4 border rounded"
+    >
+
+    <!-- Sorting buttons -->
+
+    <div class="flex justify-end mb-4">
+        <button
+          id="sort-by-price-up"
+          class="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:opacity-90 active:scale-95 transition"
+        >Sort by Price ↑</button>
+        <button
+        id="sort-by-price-down"
+          class="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:opacity-90 active:scale-95 transition ml-[4px]"
+        >Sort by Price ↓</button>
+        <button
+          id="sort-by-price-market"
+          class="px-4 py-2 ml-[4px] bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:opacity-90 active:scale-95 transition"
+        >Sort by Market Cap</button>
+        <button
+          id="sort-by-price-hr-change"
+          class="px-4 py-2 ml-[4px] bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg hover:opacity-90 active:scale-95 transition"
+        >Sort by 24h Change</button>
+    </div>
+
+    <!-- Table -->
+    <div id="cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
